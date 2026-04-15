@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="width: 100%; max-width: 450px;">
+    <div class="header-title">
+        <h1>Create Account</h1>
+        <p>Start building your professional CV today</p>
+    </div>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" name="email" placeholder="name@example.com" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" name="password" placeholder="••••••••" required>
+        </div>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" class="form-control" name="password_confirm" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem; color: #94A3B8; font-size: 0.9rem;">
+        Already have an account? <a href="/accounts/login/" style="color: var(--primary); text-decoration: none;">Log in</a>
+    </p>
+</div>
+{% endblock %}

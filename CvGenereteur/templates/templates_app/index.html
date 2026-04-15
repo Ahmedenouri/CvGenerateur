@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card" style="width: 100%; max-width: 800px; text-align: center;">
+    <h1>Template Library</h1>
+    <p style="color: #94A3B8; margin-top: 1rem; margin-bottom: 2rem;">Choose from our beautiful selection of CV templates.</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+        <div style="background: rgba(0,0,0,0.3); border: 1px dashed var(--glass-border); border-radius: 8px; padding: 3rem 1rem; color: #94A3B8;">Modern Template</div>
+        <div style="background: rgba(0,0,0,0.3); border: 1px dashed var(--glass-border); border-radius: 8px; padding: 3rem 1rem; color: #94A3B8;">Classic Template</div>
+        <div style="background: rgba(0,0,0,0.3); border: 1px dashed var(--glass-border); border-radius: 8px; padding: 3rem 1rem; color: #94A3B8;">Creative Template</div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Generator Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0B0F19;
+            --text-color: #E2E8F0;
+            --primary: #8B5CF6;
+            --primary-hover: #7C3AED;
+            --secondary: #EC4899;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 25%);
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Main layout layout */
+        main {
+            flex: 1;
+            padding: 3rem 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Glassmorphism Container applied globally */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #94A3B8;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+        
+        .header-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header-title h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header-title p {
+            color: #94A3B8;
+        }
+
+        .toast-error {
+            border-left: 4px solid #EF4444;
+        }
+        
+        .toast-success {
+            border-left: 4px solid #10B981;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">CVGen Pro</a>
+        <div class="nav-links">
+            {% if request.session.account_id %}
+                {% if request.session.role == 'ADMIN' %}
+                    <a href="/accounts/">Dashboard</a>
+                    <a href="/templates/">Gérer les Templates</a>
+                {% else %}
+                    <a href="/accounts/">Dashboard</a>
+                    <a href="/cv/">Mon CV</a>
+                    <a href="/generator/">Export</a>
+                {% endif %}
+            {% else %}
+                <a href="/">Accueil</a>
+            {% endif %}
+        </div>
+        <div>
+            {% if request.session.account_id %}
+                <span style="margin-right: 1rem; color: #94A3B8;">Mode: <strong style="color: var(--primary);">{{ request.session.role }}</strong></span>
+                <a href="/accounts/logout/" class="btn-primary" style="background: transparent; border: 1px solid #EF4444; color: #EF4444;">Déconnexion</a>
+            {% else %}
+                <a href="/accounts/login/" class="btn-primary" style="margin-right: 1rem; background: transparent; border: 1px solid var(--primary);">Login</a>
+                <a href="/accounts/register/" class="btn-primary">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main>
+        {% if messages %}
+            <div style="position: absolute; top: 100px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 450px; z-index: 1000;">
+                {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}toast-error{% else %}toast-success{% endif %}" style="padding: 1rem; margin-bottom: 1rem; border-radius: 8px; background: rgba(0,0,0,0.8); color: white; display: flex; align-items: center; justify-content: space-between;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+</body>
+</html>
